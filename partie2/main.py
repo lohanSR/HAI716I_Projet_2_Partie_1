@@ -19,8 +19,10 @@ def afficher_mesures(nom, parties):
 
     tours = [t for t, _, _ in parties if t is not None]
     gagnants = [g for _, g, _ in parties if g is not None]
-    egalites_depart = sum(1 for _, _, m in parties if m is None)
-    majorite_gagne = sum(1 for _, g, m in parties if g is not None and g == m)
+    # Parties unanimes avec une couleur majoritaire au départ (départs à égalité exclus)
+    avec_majorite = [(g, m) for _, g, m in parties if g is not None and m is not None]
+    egalites_exclues = len(gagnants) - len(avec_majorite)
+    majorite_gagne = sum(1 for g, m in avec_majorite if g == m)
 
     print(f"Règle : {nom}")
     print(f"Parties unanimes : {len(tours)} / {len(parties)}")
@@ -28,8 +30,8 @@ def afficher_mesures(nom, parties):
         print(f"Tours pour l'unanimité : moyenne {mean(tours):.1f}, médiane {median(tours)}, "
               f"min {min(tours)}, max {max(tours)}")
     print(f"Couleur gagnante : rouge {gagnants.count('rouge')}, bleu {gagnants.count('bleu')}")
-    print(f"La couleur majoritaire au départ gagne : {majorite_gagne} / {len(gagnants)} "
-          f"(départs à égalité : {egalites_depart})")
+    print(f"La couleur majoritaire au départ gagne : {majorite_gagne} / {len(avec_majorite)} "
+          f"(départs à égalité exclus : {egalites_exclues})")
     print()
 
 
