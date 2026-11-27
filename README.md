@@ -2,6 +2,8 @@
 
 Moteur de tournoi du dilemme du prisonnier itéré, au format d'Axelrod : chaque stratégie affronte chaque autre sur 5 parties de 200 tours, et le meilleur score total gagne. La graine est fixée (42), les résultats se relancent à l'identique.
 
+La partie 2 (sujet B, le jeu du tee-shirt) est dans le dossier [`partie2/`](partie2/README.md).
+
 ## Prérequis
 
 Python 3.9 ou plus récent, sans dépendance externe.

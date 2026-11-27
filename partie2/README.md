@@ -1,0 +1,29 @@
+# HAI716I Projet 2 (partie 2) : sujet B, le jeu du tee-shirt
+
+Une population d'agents doit se mettre d'accord sur une couleur de tee-shirt (rouge ou bleu), sans chef ni vue d'ensemble. À chaque tour, les agents sont appariés au hasard, chacun voit la couleur de son partenaire (+1 si même couleur, -1 sinon), puis change ou garde sa couleur selon sa règle de mise à jour. On mesure le nombre de tours avant que tous portent la même couleur.
+
+## Prérequis
+
+Python 3.9 ou plus récent, sans dépendance externe.
+
+## Relancer chaque simulation
+
+Toutes les commandes se lancent depuis le dossier `partie2/`.
+
+| Simulation | Commande |
+|---|---|
+| Étape 1 : majorité simple et plus forte récompense cumulée | `python3 main.py etape1` |
+
+Paramètres par défaut : 100 agents, mémoire des 10 derniers tours, 1000 tours max, graines 0 à 99. Chacun se change en ligne de commande, par exemple `python3 main.py etape1 --agents 50 --memoire 5 --tours-max 500 --graines 200`.
+
+Pour enregistrer la sortie en même temps, ajouter par exemple `| tee resultats/etape1.txt`.
+
+`python3 test_regles.py` vérifie les règles sur quelques mémoires écrites à la main.
+
+## Structure
+
+- `main.py` : lancement des simulations et affichage des mesures
+- `src/jeu.py` : couleurs, gain, déroulement d'une partie
+- `src/regles.py` : les règles de mise à jour
+- `resultats/` : sorties et captures d'écran
+- `JOURNAL_MAHDI.md`, `JOURNAL_SERRE.md` : journaux de bord de la partie 2

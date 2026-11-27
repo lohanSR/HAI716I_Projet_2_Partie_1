@@ -1,0 +1,33 @@
+"""
+Règles de mise à jour : regle(couleur_actuelle, memoire) -> nouvelle couleur.
+memoire contient les derniers tours de l'agent, sous la forme (sa couleur, couleur du partenaire).
+"""
+
+from src.jeu import COULEURS, gain, plus_frequente
+
+
+def majorite_simple(couleur, memoire):
+    """
+    Prend la couleur vue le plus souvent chez ses partenaires. En cas d'égalité, garde la sienne
+    """
+    return plus_frequente([partenaire for _, partenaire in memoire], couleur)
+
+
+def recompense_cumulee(couleur, memoire):
+    """
+    Prend la couleur qui a le plus rapporté (somme des gains quand l'agent la portait).
+    En cas d'égalité, garde la sienne
+    """
+    totaux = {c: 0 for c in COULEURS}
+    for ma_couleur, partenaire in memoire:
+        totaux[ma_couleur] += gain(ma_couleur, partenaire)
+
+    if totaux["rouge"] == totaux["bleu"]:
+        return couleur
+    return max(totaux, key=totaux.get)
+
+
+REGLES = {
+    "majorite": majorite_simple,
+    "recompense": recompense_cumulee,
+}
