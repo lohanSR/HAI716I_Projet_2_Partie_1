@@ -104,3 +104,27 @@ Une règle reçoit la couleur actuelle de l'agent et sa mémoire, et renvoie sa 
 - Règle la plus rapide : `recente`, parce que les agents réagissent vite aux derniers tours, ce qui renforce l'effet boule de neige.
 - Règle la plus sûre : égalité attendue, les deux règles devraient terminer toutes les parties (100 / 100).
 - Par rapport à `majorite` : `recente` devrait être plus rapide, avec des durées assez proches.
+
+## Étape 2 : résultats
+
+- Commande : `python3 main.py etape2 | tee resultats/etape2.txt` (sortie dans `resultats/etape2.txt`).
+
+| Règle | Parties unanimes | Tours (moyenne / médiane / min / max) | Gagnante (rouge / bleu) | Majorité de départ gagne |
+|---|---|---|---|---|
+| `majorite` | 100 / 100 | 22,7 / 21 / 9 / 44 | 59 / 41 | 82 / 90 |
+| `recompense` | 100 / 100 | 22,7 / 21 / 9 / 44 | 59 / 41 | 82 / 90 |
+| `recente` | 100 / 100 | 16,0 / 15 / 8 / 32 | 53 / 47 | 84 / 90 |
+
+![Capture de la sortie de l'étape 2](resultats/etape2_recente.png)
+
+### Comparaison avec la prédiction
+
+- Prédit : `recente` plus rapide, durées assez proches, 100 / 100 pour les deux. Observé : `recente` converge en 16,0 tours en moyenne contre 22,7 (environ 30 % de moins), et les deux règles terminent 100 / 100.
+- Vitesse et égalité sur les parties unanimes : confirmées. « Durées assez proches » : à nuancer, l'écart moyen est net, et l'écart entre min et max est même plus étroit pour `recente` (24 contre 35).
+- Explication : `recente` donne moins de poids aux vieilles observations, donc l'agent est moins freiné par sa mémoire et suit plus vite la tendance du moment, ce qui accélère l'effet boule de neige. Le bruit des derniers partenaires n'a pas ralenti l'unanimité.
+
+### Laquelle converge le plus vite, laquelle le plus sûrement ?
+
+- Plus rapide : `recente`, parce que sa mémoire pondérée réagit plus vite aux derniers tours.
+- Plus sûre : égalité (100 / 100 pour les trois). Sur la régularité, `recente` est même un peu plus resserrée (min 8, max 32 contre 9 et 44).
+- Couleur : rouge 53, bleu 47 pour `recente`, comme rouge 59, bleu 41 pour `majorite` : compatibles avec un 50 / 50. La majorité de départ gagne 84 fois sur 90 avec `recente`, contre 82 sur 90.
