@@ -119,24 +119,26 @@ Une règle reçoit la couleur actuelle de l'agent et sa mémoire, et renvoie sa 
 
 ## Étape 2 : résultats
 
-- Commande : `python3 main.py etape2 | tee resultats/etape2_recente.txt` (sortie dans `resultats/etape2_recente.txt`). Lancée avant l'ajout de `seuil` : relancer `etape2` aujourd'hui donne les mêmes chiffres pour ces trois règles (chaque partie a sa propre graine), avec en plus le bloc de `seuil`.
+- Commande : `python3 main.py etape2 | tee resultats/etape2.txt` (sortie des quatre règles dans `resultats/etape2.txt`). Une première sortie, lancée avant l'ajout de `seuil`, donnait exactement les mêmes chiffres pour les trois premières règles (graines fixées) : elle a été remplacée par celle-ci.
 
 | Règle | Parties unanimes | Tours (moyenne / médiane / min / max) | Gagnante (rouge / bleu) | Majorité de départ gagne |
 |---|---|---|---|---|
 | `majorite` | 100 / 100 | 22,7 / 21 / 9 / 44 | 59 / 41 | 82 / 90 |
 | `recompense` | 100 / 100 | 22,7 / 21 / 9 / 44 | 59 / 41 | 82 / 90 |
 | `recente` | 100 / 100 | 16,0 / 15 / 8 / 32 | 53 / 47 | 84 / 90 |
+| `seuil` | 100 / 100 | 28,1 / 26 / 16 / 53 | 58 / 42 | 82 / 90 |
 
-![Capture de la sortie de l'étape 2](resultats/etape2_recente.png)
+![Capture de la sortie de l'étape 2](resultats/etape2.png)
 
 ### Comparaison avec la prédiction
 
-- Prédit : `recente` plus rapide, durées assez proches, 100 / 100 pour les deux. Observé : `recente` converge en 16,0 tours en moyenne contre 22,7 (environ 30 % de moins), et les deux règles terminent 100 / 100.
-- Vitesse et égalité sur les parties unanimes : confirmées. « Durées assez proches » : à nuancer, l'écart moyen est net, et l'écart entre min et max est même plus étroit pour `recente` (24 contre 35).
-- Explication : `recente` donne moins de poids aux vieilles observations, donc l'agent est moins freiné par sa mémoire et suit plus vite la tendance du moment, ce qui accélère l'effet boule de neige. Le bruit des derniers partenaires n'a pas ralenti l'unanimité.
+- `recente` : prédit plus rapide, durées assez proches, 100 / 100. Observé : 16,0 tours en moyenne contre 22,7 (environ 30 % de moins), 100 / 100. Vitesse et égalité sur les parties unanimes : confirmées. « Durées assez proches » : à nuancer, l'écart moyen est net, et l'écart entre min et max est même plus étroit pour `recente` (24 contre 35).
+- `seuil` : prédit plus lente que `majorite`. Observé : 28,1 tours en moyenne contre 22,7 (environ 24 % de plus), et toute la distribution est décalée (min 16 contre 9, max 53 contre 44). Confirmé.
+- Explication pour `recente` : elle donne moins de poids aux vieilles observations, donc l'agent est moins freiné par sa mémoire et suit plus vite la tendance du moment, ce qui accélère l'effet boule de neige. Le bruit des derniers partenaires n'a pas ralenti l'unanimité.
+- Explication pour `seuil` : un agent ne change que s'il voit au moins 70 % de l'autre couleur. Quand la population est proche de 50 / 50, peu d'agents atteignent ce seuil, donc beaucoup restent inertes et l'écart met plus de temps à se former. C'est une hypothèse : nous n'avons pas fait varier le seuil.
 
 ### Laquelle converge le plus vite, laquelle le plus sûrement ?
 
-- Plus rapide : `recente`, parce que sa mémoire pondérée réagit plus vite aux derniers tours.
-- Plus sûre : égalité (100 / 100 pour les trois). Sur la régularité, `recente` est même un peu plus resserrée (min 8, max 32 contre 9 et 44).
-- Couleur : rouge 53, bleu 47 pour `recente`, comme rouge 59, bleu 41 pour `majorite` : compatibles avec un 50 / 50. La majorité de départ gagne 84 fois sur 90 avec `recente`, contre 82 sur 90.
+- Plus rapide : `recente` (16,0), puis `majorite` et `recompense` (22,7), puis `seuil` (28,1). Dans nos mesures, plus une règle réagit aux derniers tours, plus l'unanimité est rapide ; plus elle exige un fort écart pour changer, plus elle est lente.
+- Plus sûre : égalité, 100 / 100 pour les quatre règles. Sur la régularité (écart entre min et max) : `recente` 24, `majorite` 35, `seuil` 37.
+- Couleur : rouge 53 à 59 et bleu 41 à 47 selon la règle, compatibles avec un 50 / 50. La majorité de départ gagne 82 à 84 fois sur 90 pour toutes les règles.

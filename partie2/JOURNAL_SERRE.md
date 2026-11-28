@@ -82,7 +82,7 @@ Deux variantes de la majorité simple, absentes du cours :
 
 **Protocole :** mêmes paramètres qu'à l'étape 1.
 
-**Commande :** `python3 main.py etape2 | tee resultats/etape2_seuil.txt`
+**Commande :** `python3 main.py etape2 | tee resultats/etape2.txt`
 
 | Règle | Unanimité | Tours (moy. / méd. / min / max) | Rouge / Bleu | Majorité initiale gagne |
 |---|---:|---|---|---|
@@ -91,7 +91,7 @@ Deux variantes de la majorité simple, absentes du cours :
 | Majorité récente | 100/100 | 16 / 15 / 8 / 32 | 53 / 47 | 84/90 |
 | Majorité avec seuil | 100/100 | 28,1 / 26 / 16 / 53 | 58 / 42 | 82/90 |
 
-Capture commune des trois premières règles : ![Résultats étape 2](resultats/etape2_recente.png)
+Capture des quatre règles : ![Résultats étape 2](resultats/etape2.png)
 
 ### 4. Comparaison avec les prédictions
 

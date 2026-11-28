@@ -18,3 +18,9 @@ Tours pour l'unanimité : moyenne 16.0, médiane 15.0, min 8, max 32
 Couleur gagnante : rouge 53, bleu 47
 La couleur majoritaire au départ gagne : 84 / 90 (départs à égalité exclus : 10)
 
+Règle : seuil
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 28.1, médiane 26.0, min 16, max 53
+Couleur gagnante : rouge 58, bleu 42
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+
