@@ -1,6 +1,6 @@
 """Vérifications rapides des règles : python3 test_regles.py (ne lance aucune simulation complète)"""
 
-from src.regles import majorite_simple, recompense_cumulee
+from src.regles import majorite_simple, recompense_cumulee, majorite_recente
 
 # Majorité simple : couleur la plus vue chez les partenaires, égalité -> on garde la sienne
 assert majorite_simple("rouge", [("rouge", "bleu"), ("rouge", "bleu"), ("bleu", "rouge")]) == "bleu"
@@ -12,6 +12,14 @@ assert recompense_cumulee("rouge", [("rouge", "bleu")]) == "bleu"
 # rouge +1 -1 +1 = +1, bleu +1 = +1 -> égalité, on garde
 assert recompense_cumulee("bleu", [("rouge", "rouge"), ("rouge", "bleu"), ("rouge", "rouge"), ("bleu", "bleu")]) == "bleu"
 assert recompense_cumulee("bleu", [("rouge", "rouge"), ("bleu", "rouge")]) == "rouge"
+
+# Majorité récente : partenaires du plus ancien au plus récent bleu, bleu, bleu, rouge, rouge.
+# Majorité simple -> bleu (3 contre 2) ; récente -> rouge (1 + 0,8 = 1,8 contre 0,64 + 0,512 + 0,4096 = 1,56)
+memoire = [("rouge", "bleu")] * 3 + [("rouge", "rouge")] * 2
+assert majorite_simple("rouge", memoire) == "bleu"
+assert majorite_recente("bleu", memoire) == "rouge"
+assert majorite_recente("bleu", []) == "bleu"
+assert majorite_recente("rouge", [("rouge", "bleu")]) == "bleu"
 
 # Avec le gain +1/-1, les deux règles sont identiques : comparer (a-b) et (d-c) revient à comparer (a+c) et (b+d).
 # Test exhaustif sur toutes les mémoires de longueur 0 à 5 et les deux couleurs actuelles

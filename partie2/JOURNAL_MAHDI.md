@@ -85,3 +85,22 @@ Une règle reçoit la couleur actuelle de l'agent et sa mémoire, et renvoie sa 
 - Explication : voir la remarque de la règle `recompense` (a - b > d - c ⇔ a + c > b + d). `test_regles.py` le vérifie sur toutes les mémoires de longueur 0 à 5.
 - Gain 1 / 0 écarté : la récompense ne converge alors jamais (0 / 100 parties unanimes). Un agent qui perd a 0 pour les deux couleurs, donc égalité, donc il ne change jamais.
 - Conséquence : on garde +1 / -1. La différence entre règles se verra à l'étape 2 avec de nouvelles règles.
+
+## Étape 2 : nouvelles règles
+
+- Commande : `python3 main.py etape2 | tee resultats/etape2.txt` (sortie dans `resultats/etape2.txt`)
+- Paramètres : identiques à l'étape 1, sauf ceux de chaque règle (ci-dessous).
+
+### Majorité pondérée par la récence (`recente`)
+
+- Fonctionnement : comme la majorité simple, mais chaque partenaire compte un poids de 0,8 puissance son âge (les plus récents comptent le plus).
+- Origine : variante maison de la majorité simple, avec un oubli exponentiel (idée classique en apprentissage par renforcement). Absente du cours.
+- Paramètre : poids 0,8 par tour d'âge, pour que les 3 ou 4 derniers tours dominent sans effacer les autres.
+- Bien quand : la population change vite : l'agent suit les derniers tours.
+- Mal quand : les derniers partenaires sont dus au hasard : l'agent se laisse emporter par du bruit.
+
+## Prédiction de l'étape 2 (avant de lancer `main.py etape2`)
+
+- Règle la plus rapide : `recente`, parce que les agents réagissent vite aux derniers tours, ce qui renforce l'effet boule de neige.
+- Règle la plus sûre : égalité attendue, les deux règles devraient terminer toutes les parties (100 / 100).
+- Par rapport à `majorite` : `recente` devrait être plus rapide, avec des durées assez proches.
