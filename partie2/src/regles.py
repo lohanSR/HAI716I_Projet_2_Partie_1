@@ -24,7 +24,7 @@ def recompense_cumulee(couleur, memoire):
 
     if totaux["rouge"] == totaux["bleu"]:
         return couleur
-    return max(totaux, key=totaux.get)
+    return max(totaux, key=lambda c: totaux[c])
 
 
 OUBLI = 0.8
@@ -35,13 +35,13 @@ def majorite_recente(couleur, memoire):
     Comme la majorité simple, mais un partenaire vu il y a k tours compte OUBLI ** k
     (le dernier compte 1). En cas d'égalité, garde la sienne
     """
-    poids = {c: 0 for c in COULEURS}
+    poids = {c: 0.0 for c in COULEURS}
     for age, (_, partenaire) in enumerate(reversed(memoire)):
         poids[partenaire] += OUBLI ** age
 
     if poids["rouge"] == poids["bleu"]:
         return couleur
-    return max(poids, key=poids.get)
+    return max(poids, key=lambda couleur: poids[couleur])
 
 SEUIL = 0.7
 
