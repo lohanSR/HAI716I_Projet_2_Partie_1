@@ -99,15 +99,27 @@ Une règle reçoit la couleur actuelle de l'agent et sa mémoire, et renvoie sa 
 - Bien quand : la population change vite : l'agent suit les derniers tours.
 - Mal quand : les derniers partenaires sont dus au hasard : l'agent se laisse emporter par du bruit.
 
+### Majorité à seuil (`seuil`)
+
+- Fonctionnement : l'agent ne change de couleur que si l'autre couleur représente au moins 70 % des partenaires de sa mémoire. Sinon il garde la sienne. Pendant les premiers tours, la mémoire est courte : avec 1 tour, un seul partenaire de l'autre couleur fait 100 % ; avec 2 tours, il faut que les deux portent l'autre couleur. Le seuil ne retient vraiment l'agent qu'à partir de 3 ou 4 tours en mémoire.
+- Origine : variante de la majorité simple, inspirée des modèles de l'électeur à seuil (Liggett, 1994, où le seuil est un nombre de voisins) et des modèles à seuil de Granovetter (1978, seuil en proportion). Absente du cours.
+- Paramètre : seuil = 0,7, assez haut pour différer de la majorité simple (50 %), assez bas pour ne pas bloquer le jeu.
+- Bien quand : une couleur domine nettement : le changement est stable, personne ne bascule sur un faible écart.
+- Mal quand : le départ est proche de 50 / 50 : peu d'agents atteignent le seuil, donc beaucoup restent inertes et la convergence peut être plus lente.
+
 ## Prédiction de l'étape 2 (avant de lancer `main.py etape2`)
 
 - Règle la plus rapide : `recente`, parce que les agents réagissent vite aux derniers tours, ce qui renforce l'effet boule de neige.
 - Règle la plus sûre : égalité attendue, les deux règles devraient terminer toutes les parties (100 / 100).
 - Par rapport à `majorite` : `recente` devrait être plus rapide, avec des durées assez proches.
 
+### Prédiction pour `seuil` (écrite après les résultats de `recente`, avant de lancer `seuil`)
+
+- `seuil` par rapport à `majorite` : je pense que ça va être plus lente, parce que le départ est proche de 50 / 50 ce qui va ajouter du temps nécessaire pour que les agents changent de couleur.
+
 ## Étape 2 : résultats
 
-- Commande : `python3 main.py etape2 | tee resultats/etape2.txt` (sortie dans `resultats/etape2.txt`).
+- Commande : `python3 main.py etape2 | tee resultats/etape2_recente.txt` (sortie dans `resultats/etape2_recente.txt`). Lancée avant l'ajout de `seuil` : relancer `etape2` aujourd'hui donne les mêmes chiffres pour ces trois règles (chaque partie a sa propre graine), avec en plus le bloc de `seuil`.
 
 | Règle | Parties unanimes | Tours (moyenne / médiane / min / max) | Gagnante (rouge / bleu) | Majorité de départ gagne |
 |---|---|---|---|---|

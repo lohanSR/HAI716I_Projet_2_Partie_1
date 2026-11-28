@@ -13,7 +13,7 @@ Toutes les commandes se lancent depuis le dossier `partie2/`.
 | Simulation | Commande |
 |---|---|
 | Étape 1 : majorité simple et plus forte récompense cumulée | `python3 main.py etape1` |
-| Étape 2 : règles de l'étape 1 + majorité pondérée par la récence | `python3 main.py etape2` |
+| Étape 2 : règles de l'étape 1 + majorité pondérée par la récence + majorité à seuil | `python3 main.py etape2` |
 
 Paramètres par défaut : 100 agents, mémoire des 10 derniers tours, 1000 tours max, graines 0 à 99. Chacun se change en ligne de commande, par exemple `python3 main.py etape1 --agents 50 --memoire 5 --tours-max 500 --graines 200`.
 
