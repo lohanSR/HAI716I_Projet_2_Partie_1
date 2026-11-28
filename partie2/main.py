@@ -12,7 +12,7 @@ NB_GRAINES = 100
 # Règles comparées à chaque étape
 ETAPES = {
     "etape1": ["majorite", "recompense"],
-    "etape2": ["majorite", "recompense", "recente"],
+    "etape2": ["majorite", "recompense", "recente", "seuil"],
 }
 
 

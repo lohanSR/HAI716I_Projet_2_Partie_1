@@ -1,6 +1,6 @@
 """Vérifications rapides des règles : python3 test_regles.py (ne lance aucune simulation complète)"""
 
-from src.regles import majorite_simple, recompense_cumulee, majorite_recente
+from src.regles import majorite_simple, recompense_cumulee, majorite_recente, majorite_seuil
 
 # Majorité simple : couleur la plus vue chez les partenaires, égalité -> on garde la sienne
 assert majorite_simple("rouge", [("rouge", "bleu"), ("rouge", "bleu"), ("bleu", "rouge")]) == "bleu"
@@ -31,5 +31,11 @@ for longueur in range(6):
     for memoire in product(tours_possibles, repeat=longueur):
         for couleur in COULEURS:
             assert majorite_simple(couleur, list(memoire)) == recompense_cumulee(couleur, list(memoire)), (couleur, memoire)
+
+# Majorité avec seuil : 60 % -> on garde, 70 % ou plus -> on change
+assert majorite_seuil("rouge", [("rouge", "bleu")] * 6 + [("rouge", "rouge")] * 4) == "rouge"
+assert majorite_seuil("rouge", [("rouge", "bleu")] * 7 + [("rouge", "rouge")] * 3) == "bleu"
+assert majorite_seuil("bleu", [("bleu", "rouge")] * 8 + [("bleu", "bleu")] * 2) == "rouge"
+assert majorite_seuil("bleu", []) == "bleu"
 
 print("OK")

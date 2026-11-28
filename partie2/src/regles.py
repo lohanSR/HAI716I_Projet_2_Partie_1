@@ -43,9 +43,27 @@ def majorite_recente(couleur, memoire):
         return couleur
     return max(poids, key=poids.get)
 
+SEUIL = 0.7
+
+def majorite_seuil(couleur, memoire):
+    """
+    Change de couleur si au moins SEUIL des partenaires observés portent l'autre couleur.
+    Sinon, garde la sienne
+    """
+    if len(memoire) == 0:
+        return couleur
+
+    partenaires = [partenaire for _, partenaire in memoire]
+    autre_couleur = "bleu" if couleur == "rouge" else "rouge"
+
+    if partenaires.count(autre_couleur) / len(partenaires) >= SEUIL:
+        return autre_couleur
+    return couleur
+
 
 REGLES = {
     "majorite": majorite_simple,
     "recompense": recompense_cumulee,
     "recente": majorite_recente,
+    "seuil": majorite_seuil
 }
