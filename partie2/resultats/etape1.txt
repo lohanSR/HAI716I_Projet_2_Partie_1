@@ -1,0 +1,14 @@
+Étape : etape1, agents : 100, mémoire : 10, tours max : 1000, graines : 0 à 99
+
+Règle : majorite
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 22.7, médiane 21.0, min 9, max 44
+Couleur gagnante : rouge 59, bleu 41
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+
+Règle : recompense
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 22.7, médiane 21.0, min 9, max 44
+Couleur gagnante : rouge 59, bleu 41
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+

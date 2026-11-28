@@ -50,3 +50,38 @@ Une règle reçoit la couleur actuelle de l'agent et sa mémoire, et renvoie sa 
 
 - Nombre de tours environ pour l'unanimité : une centaine, car au départ la population est proche de 50/50 et il faut que le hasard des paires crée un déséquilibre avant que l'effet boule de neige s'enclenche.
 - Couleur gagnante : Impossible à prédire pour une partie (jeu symétrique), sur 100 graines, environ moitié-moitié.
+
+## Étape 1 : résultats
+
+- Commande : `python3 main.py etape1 | tee resultats/etape1.txt` (sortie dans `resultats/etape1.txt`).
+- Relancée une seconde fois : sortie identique (graines fixées). `python3 test_regles.py` : OK.
+
+| Règle | Parties unanimes | Tours (moyenne / médiane / min / max) | Gagnante (rouge / bleu) | Majorité de départ gagne |
+|---|---|---|---|---|
+| `majorite` | 100 / 100 | 22,7 / 21 / 9 / 44 | 59 / 41 | 82 / 90 |
+| `recompense` | 100 / 100 | 22,7 / 21 / 9 / 44 | 59 / 41 | 82 / 90 |
+
+![Capture de la sortie de l'étape 1](resultats/etape1.png)
+
+### Comparaison avec la prédiction
+
+- Prédit : une centaine de tours. Observé : 22,7 en moyenne (max 44), environ 4 fois moins. Toutes les parties convergent, la limite de 1000 tours ne sert jamais.
+- Explication : j'ai surestimé la lenteur du départ.
+  - Un départ de 100 agents tirés au hasard n'est presque jamais exactement 50 / 50 : écart typique d'environ 5 agents (10 départs exactement à égalité sur 100, contre environ 8 attendus).
+  - L'effet boule de neige amplifie vite cet écart : en prenant la majorité de ses 10 dernières observations, un agent suit plus souvent la couleur dominante qu'elle ne l'est réellement. L'écart grandit à chaque tour.
+  - Hypothèse à tester à l'étape 3 avec une mémoire variable.
+
+### Quelle couleur l'emporte ?
+
+- Rouge 59, bleu 41 : compatible avec un 50 / 50. Le jeu est symétrique, donc aucune couleur n'est favorisée : conforme à la prédiction.
+- La couleur majoritaire au départ gagne 82 fois sur 90 (91 %) : c'est l'effet boule de neige. Elle ne gagne pas à coup sûr : la minorité l'emporte 8 fois.
+- Les deux règles donnent exactement les mêmes résultats (voir Impasses).
+
+## Impasses
+
+### Majorité simple et récompense cumulée : mêmes résultats
+
+- Constat : les deux règles donnent les mêmes résultats sur les 100 graines.
+- Explication : voir la remarque de la règle `recompense` (a - b > d - c ⇔ a + c > b + d). `test_regles.py` le vérifie sur toutes les mémoires de longueur 0 à 5.
+- Gain 1 / 0 écarté : la récompense ne converge alors jamais (0 / 100 parties unanimes). Un agent qui perd a 0 pour les deux couleurs, donc égalité, donc il ne change jamais.
+- Conséquence : on garde +1 / -1. La différence entre règles se verra à l'étape 2 avec de nouvelles règles.
