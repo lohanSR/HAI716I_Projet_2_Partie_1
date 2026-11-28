@@ -38,4 +38,22 @@ assert majorite_seuil("rouge", [("rouge", "bleu")] * 7 + [("rouge", "rouge")] * 
 assert majorite_seuil("bleu", [("bleu", "rouge")] * 8 + [("bleu", "bleu")] * 2) == "rouge"
 assert majorite_seuil("bleu", []) == "bleu"
 
+# Étape 3, gains asymétriques : -1 si couleurs différentes, 3 pour sa couleur préférée, 2 pour l'autre
+from src.etape3 import gain_asymetrique, recompense_preferee, preferences
+
+assert gain_asymetrique("bleu", "bleu", "bleu") == 3
+assert gain_asymetrique("rouge", "rouge", "bleu") == 2
+assert gain_asymetrique("rouge", "bleu", "bleu") == -1
+assert gain_asymetrique("bleu", "rouge", "bleu") == -1
+
+# Agent qui préfère bleu, partenaires : 3 bleus (il portait bleu), 4 rouges (il portait rouge).
+# Majorité simple -> rouge (4 contre 3) ; récompense asymétrique -> bleu (3 x 3 = 9 contre 4 x 2 = 8)
+memoire = [("bleu", "bleu")] * 3 + [("rouge", "rouge")] * 4
+assert majorite_simple("rouge", memoire) == "rouge"
+assert recompense_preferee("bleu")("rouge", memoire) == "bleu"
+assert recompense_preferee("rouge")("bleu", memoire) == "rouge"
+
+assert preferences(100, 0.6).count("bleu") == 60
+assert preferences(10, 0.0) == ["rouge"] * 10
+
 print("OK")

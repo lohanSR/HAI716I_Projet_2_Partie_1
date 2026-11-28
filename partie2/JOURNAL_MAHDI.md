@@ -142,3 +142,34 @@ Une règle reçoit la couleur actuelle de l'agent et sa mémoire, et renvoie sa 
 - Plus rapide : `recente` (16,0), puis `majorite` et `recompense` (22,7), puis `seuil` (28,1). Dans nos mesures, plus une règle réagit aux derniers tours, plus l'unanimité est rapide ; plus elle exige un fort écart pour changer, plus elle est lente.
 - Plus sûre : égalité, 100 / 100 pour les quatre règles. Sur la régularité (écart entre min et max) : `recente` 24, `majorite` 35, `seuil` 37.
 - Couleur : rouge 53 à 59 et bleu 41 à 47 selon la règle, compatibles avec un 50 / 50. La majorité de départ gagne 82 à 84 fois sur 90 pour toutes les règles.
+
+## Étape 3 : modifications du jeu
+
+- Code : `src/etape3.py` (fichier à part, pour ne pas toucher `src/regles.py`) et deux commandes dans `main.py`. Les étapes 1 et 2 redonnent exactement la même sortie (vérifié).
+- Paramètres : ceux de l'étape 1, mêmes graines (donc mêmes couleurs de départ qu'à l'étape 2), les quatre règles de l'étape 2.
+
+### Mémoire (`etape3_memoire`)
+
+- Principe : tous les agents ont la même longueur de mémoire, testée à 1, 2, 3, 5, 10 et 15 tours.
+- Pourquoi : de 1 (seulement le dernier partenaire) à 15, autour de la référence 10. Une seule longueur par partie pour isoler son effet (ni remise à zéro, ni longueurs différentes selon les agents).
+- Commande : `python3 main.py etape3_memoire | tee resultats/etape3_memoire.txt`. La ligne « mémoire 10 » doit redonner l'étape 2.
+
+### Gains asymétriques (`etape3_gains`)
+
+- Principe : comme cinéma / concert (cours 4). 60 agents préfèrent bleu, 40 rouge, fixé pour la partie et indépendant de la couleur de départ. Gain : -1 si les couleurs diffèrent, sinon 3 pour sa couleur préférée et 2 pour l'autre.
+- Pourquoi : 3 / 2 comme dans le cours ; -1 plutôt que 0 pour la même raison qu'à l'étape 1 (voir « Impasses ») ; 60 / 40 pour une majorité nette sans être écrasante.
+- Règles concernées : seule `recompense` utilise le gain, elle n'est donc plus équivalente à `majorite`. Les trois autres jouent comme à l'étape 2 (témoins).
+- Commande : `python3 main.py etape3_gains | tee resultats/etape3_gains.txt` (`--part-bleu` pour changer la part).
+
+## Prédiction de l'étape 3 (avant de lancer `etape3_memoire` et `etape3_gains`)
+
+### Mémoire
+
+- Comment évoluent les tours quand la mémoire s'allonge, pour chaque règle ? Plus la mémoire est longue, plus les parties devraient être rapides, pour toutes les règles. Avec une mémoire de 1, toutes les règles donneront exactement les mêmes résultats ; et `majorite` et `recompense` donneront les mêmes résultats pour toutes les longueurs. Pour `recente`, l'effet de la règle sera plus net avec une grande mémoire ; avec une mémoire courte, ses résultats seront proches de ceux des autres règles. Pour `seuil`, il sera plus difficile de converger, surtout avec les mémoires courtes : pour 1, 2 et 3 tours, le seul pourcentage au moins égal à 70 % est 100 %, et pour 5 tours il faut au moins 4 partenaires sur 5. `seuil` sera donc la règle avec laquelle on change de couleur le plus difficilement.
+- Des parties sans unanimité ? Pour quelles longueurs et quelles règles ? Plus la mémoire est courte, plus le risque de ne pas converger est grand, surtout avec une mémoire de 1, et cela pour toutes les règles. En revanche, je pense que la limite de 1000 tours ne sera pas atteinte.
+- Quelle règle est la plus sensible à la longueur ? Je pense que `recente` montrera les plus grands changements.
+
+### Gains
+
+- Avec `recompense`, quelle couleur gagne le plus souvent, et sur combien de parties ? Le bleu est préféré par 60 % de la population, et les couleurs de départ restent tirées à 50 / 50. Je pense donc que les bleus ramèneront la coupe à la maison plus souvent que les rouges.
+- `recompense` plus rapide ou plus lente qu'à l'étape 2 (22,7 tours) ? Cette fois, les parties devraient se terminer plus rapidement.

@@ -25,13 +25,15 @@ def plus_frequente(couleurs, defaut=None):
     return defaut
 
 
-def jouer_partie(regle, nb_agents, longueur_memoire, tours_max, graine):
+def jouer_partie(regle, nb_agents, longueur_memoire, tours_max, graine, regles_agents=None):
     """
     Joue une partie du jeu du tee-shirt où tous les agents suivent la même règle.
+    regles_agents (étape 3) : une règle par agent, à la place de regle, pour un gain propre à chaque agent.
     Chaque agent mémorise ses longueur_memoire derniers tours sous la forme (sa couleur, couleur du partenaire).
     Renvoie (nombre de tours, couleur gagnante, couleur majoritaire au départ).
     Nombre de tours et couleur gagnante valent None si la population n'est pas unanime après tours_max tours.
     """
+    regles_agents = regles_agents or [regle] * nb_agents
     alea = random.Random(graine)
 
     couleurs = [alea.choice(COULEURS) for _ in range(nb_agents)]
@@ -51,7 +53,7 @@ def jouer_partie(regle, nb_agents, longueur_memoire, tours_max, graine):
             memoires[b].append((couleurs[b], couleurs[a]))
 
         # Tous les agents changent de couleur en même temps, après le tour
-        couleurs = [regle(couleurs[i], memoires[i]) for i in range(nb_agents)]
+        couleurs = [regles_agents[i](couleurs[i], memoires[i]) for i in range(nb_agents)]
         tour += 1
 
     return tour, couleurs[0], majorite_initiale
