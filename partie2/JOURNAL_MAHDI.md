@@ -173,3 +173,45 @@ Une règle reçoit la couleur actuelle de l'agent et sa mémoire, et renvoie sa 
 
 - Avec `recompense`, quelle couleur gagne le plus souvent, et sur combien de parties ? Le bleu est préféré par 60 % de la population, et les couleurs de départ restent tirées à 50 / 50. Je pense donc que les bleus ramèneront la coupe à la maison plus souvent que les rouges.
 - `recompense` plus rapide ou plus lente qu'à l'étape 2 (22,7 tours) ? Cette fois, les parties devraient se terminer plus rapidement.
+
+## Étape 3 : résultats
+
+- Sorties : `resultats/etape3_memoire.txt` et `resultats/etape3_gains.txt` .
+- Avec une mémoire de 10 et le jeu de base, on retrouve exactement les chiffres de l'étape 2.
+
+### Mémoire (tours moyens ; « 0 / 100 » : aucune partie unanime en 1000 tours)
+
+- Pas de capture d'écran : la sortie (4 règles × 6 longueurs, 24 blocs) est trop longue pour tenir sur une capture. Elle est en entier dans `resultats/etape3_memoire.txt`.
+
+| Règle | 1 | 2 | 3 | 5 | 10 | 15 |
+|---|---|---|---|---|---|---|
+| `majorite` = `recompense` | 0 / 100 | 19,4 | 18,9 | 18,5 | 22,7 | 22,3 |
+| `recente` | 0 / 100 | 0 / 100 | 19,0 | 16,8 | 16,0 | 15,9 |
+| `seuil` | 0 / 100 | 19,4 | 20,9 | 21,0 | 28,1 | 41,3 |
+
+**Comparaison avec la prédiction**
+- Confirmé : avec une mémoire de 1, les quatre règles donnent le même résultat (0 / 100). `majorite` et `recompense` sont identiques à toutes les longueurs. `recente` ressemble aux autres avec une mémoire courte (19,0 contre 18,9 à 3 tours) et s'accélère avec une grande mémoire (19,0 à 15,9).
+- Infirmé :
+  - « Plus de mémoire, plus de vitesse » est faux pour `majorite` (optimum à 5 tours, 18,5, puis 22,7 à 10) et pour `seuil` (de 19,4 à 41,3, donc plus lent).
+  - `seuil` n'est pas plus difficile avec les mémoires courtes : c'est l'inverse.
+  - La limite de 1000 tours est atteinte : à 1 tour pour toutes les règles, et à 2 tours pour `recente`.
+  - La règle la plus sensible à la longueur est `seuil` (de 19,4 à 41,3 de moyenne), pas `recente` (de 19,0 à 15,9).
+
+**Explication**
+- Avec 1 tour de mémoire, chaque agent copie son dernier partenaire. Les deux joueurs d'une paire échangent donc leurs couleurs, le nombre de rouges ne change jamais et l'unanimité est impossible. C'est aussi le cas de `recente` à 2 tours : le dernier partenaire pèse 1 contre 0,8 pour l'avant-dernier, donc il l'emporte toujours.
+- `seuil` : avec 2 ou 3 observations, 70 % veut dire « tous pareils », ce qui arrive vite. Avec 15 observations, il en faut 11 sur 15, donc une vraie majorité, et l'agent devient inerte. *(hypothèse)*
+- `majorite` : une longue mémoire garde de vieilles observations qui retardent le changement. `recente` y échappe car le poids 0,8 puissance l'âge rend les vieux tours négligeables, d'où le plateau après 10 tours (16,0 contre 15,9). *(hypothèse)*
+
+### Gains asymétriques
+
+- `majorite`, `recente` et `seuil` ne regardent pas les gains : leurs résultats sont inchangés (22,7 ; 16,0 ; 28,1). Seule `recompense` change.
+- `recompense` : 31,5 tours en moyenne (min 15, max 57) contre 22,7, soit environ 39 % de plus. 100 / 100 unanimes.
+- Couleur : bleu 53, rouge 47, contre bleu 41, rouge 59 avec `majorite`. Le bleu gagne 12 parties de plus, mais l'avantage reste modeste.
+
+![Capture de la sortie de l'étape 3 (gains asymétriques)](resultats/etape3_gains.png)
+
+**Comparaison avec la prédiction**
+- Confirmé : le bleu (préféré par 60 % des agents) gagne plus souvent.
+- Infirmé : `recompense` n'est pas plus rapide, elle est plus lente.
+
+**Explication** *(hypothèse)* : un agent qui préfère le rouge gagne 3 sur le rouge contre 2 sur le bleu, donc sa récompense cumulée le retient sur le rouge plus longtemps, même quand la population penche vers le bleu. Ces 40 % d'agents résistent et retardent l'unanimité.

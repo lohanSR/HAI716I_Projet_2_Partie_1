@@ -1,0 +1,28 @@
+Étape : etape3_gains, agents : 100, mémoire : 10, tours max : 1000, graines : 0 à 99
+Gain : -1 si couleurs différentes, sinon 3 pour sa couleur préférée et 2 pour l'autre
+Couleur préférée par la majorité : bleu (60 agents), par la minorité : rouge (40 agents)
+
+Règle : majorite
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 22.7, médiane 21.0, min 9, max 44
+Couleur gagnante : rouge 59, bleu 41
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+
+Règle : recompense
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 31.5, médiane 30.0, min 15, max 57
+Couleur gagnante : rouge 47, bleu 53
+La couleur majoritaire au départ gagne : 84 / 90 (départs à égalité exclus : 10)
+
+Règle : recente
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 16.0, médiane 15.0, min 8, max 32
+Couleur gagnante : rouge 53, bleu 47
+La couleur majoritaire au départ gagne : 84 / 90 (départs à égalité exclus : 10)
+
+Règle : seuil
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 28.1, médiane 26.0, min 16, max 53
+Couleur gagnante : rouge 58, bleu 42
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+

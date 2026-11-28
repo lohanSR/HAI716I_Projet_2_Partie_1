@@ -1,0 +1,141 @@
+Étape : etape3_memoire, agents : 100, longueurs de mémoire : 1, 2, 3, 5, 10, 15, tours max : 1000, graines : 0 à 99
+
+Règle : majorite, mémoire 1
+Parties unanimes : 0 / 100
+Couleur gagnante : rouge 0, bleu 0
+La couleur majoritaire au départ gagne : 0 / 0 (départs à égalité exclus : 0)
+
+Règle : majorite, mémoire 2
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 19.4, médiane 18.0, min 10, max 46
+Couleur gagnante : rouge 51, bleu 49
+La couleur majoritaire au départ gagne : 74 / 90 (départs à égalité exclus : 10)
+
+Règle : majorite, mémoire 3
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 18.9, médiane 18.0, min 9, max 41
+Couleur gagnante : rouge 49, bleu 51
+La couleur majoritaire au départ gagne : 83 / 90 (départs à égalité exclus : 10)
+
+Règle : majorite, mémoire 5
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 18.5, médiane 17.0, min 10, max 53
+Couleur gagnante : rouge 55, bleu 45
+La couleur majoritaire au départ gagne : 78 / 90 (départs à égalité exclus : 10)
+
+Règle : majorite, mémoire 10
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 22.7, médiane 21.0, min 9, max 44
+Couleur gagnante : rouge 59, bleu 41
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+
+Règle : majorite, mémoire 15
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 22.3, médiane 21.0, min 9, max 42
+Couleur gagnante : rouge 58, bleu 42
+La couleur majoritaire au départ gagne : 81 / 90 (départs à égalité exclus : 10)
+
+Règle : recompense, mémoire 1
+Parties unanimes : 0 / 100
+Couleur gagnante : rouge 0, bleu 0
+La couleur majoritaire au départ gagne : 0 / 0 (départs à égalité exclus : 0)
+
+Règle : recompense, mémoire 2
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 19.4, médiane 18.0, min 10, max 46
+Couleur gagnante : rouge 51, bleu 49
+La couleur majoritaire au départ gagne : 74 / 90 (départs à égalité exclus : 10)
+
+Règle : recompense, mémoire 3
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 18.9, médiane 18.0, min 9, max 41
+Couleur gagnante : rouge 49, bleu 51
+La couleur majoritaire au départ gagne : 83 / 90 (départs à égalité exclus : 10)
+
+Règle : recompense, mémoire 5
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 18.5, médiane 17.0, min 10, max 53
+Couleur gagnante : rouge 55, bleu 45
+La couleur majoritaire au départ gagne : 78 / 90 (départs à égalité exclus : 10)
+
+Règle : recompense, mémoire 10
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 22.7, médiane 21.0, min 9, max 44
+Couleur gagnante : rouge 59, bleu 41
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+
+Règle : recompense, mémoire 15
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 22.3, médiane 21.0, min 9, max 42
+Couleur gagnante : rouge 58, bleu 42
+La couleur majoritaire au départ gagne : 81 / 90 (départs à égalité exclus : 10)
+
+Règle : recente, mémoire 1
+Parties unanimes : 0 / 100
+Couleur gagnante : rouge 0, bleu 0
+La couleur majoritaire au départ gagne : 0 / 0 (départs à égalité exclus : 0)
+
+Règle : recente, mémoire 2
+Parties unanimes : 0 / 100
+Couleur gagnante : rouge 0, bleu 0
+La couleur majoritaire au départ gagne : 0 / 0 (départs à égalité exclus : 0)
+
+Règle : recente, mémoire 3
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 19.0, médiane 18.0, min 10, max 40
+Couleur gagnante : rouge 56, bleu 44
+La couleur majoritaire au départ gagne : 83 / 90 (départs à égalité exclus : 10)
+
+Règle : recente, mémoire 5
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 16.8, médiane 15.0, min 9, max 35
+Couleur gagnante : rouge 52, bleu 48
+La couleur majoritaire au départ gagne : 84 / 90 (départs à égalité exclus : 10)
+
+Règle : recente, mémoire 10
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 16.0, médiane 15.0, min 8, max 32
+Couleur gagnante : rouge 53, bleu 47
+La couleur majoritaire au départ gagne : 84 / 90 (départs à égalité exclus : 10)
+
+Règle : recente, mémoire 15
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 15.9, médiane 15.0, min 8, max 31
+Couleur gagnante : rouge 53, bleu 47
+La couleur majoritaire au départ gagne : 84 / 90 (départs à égalité exclus : 10)
+
+Règle : seuil, mémoire 1
+Parties unanimes : 0 / 100
+Couleur gagnante : rouge 0, bleu 0
+La couleur majoritaire au départ gagne : 0 / 0 (départs à égalité exclus : 0)
+
+Règle : seuil, mémoire 2
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 19.4, médiane 18.0, min 10, max 46
+Couleur gagnante : rouge 51, bleu 49
+La couleur majoritaire au départ gagne : 74 / 90 (départs à égalité exclus : 10)
+
+Règle : seuil, mémoire 3
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 20.9, médiane 20.0, min 10, max 42
+Couleur gagnante : rouge 58, bleu 42
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+
+Règle : seuil, mémoire 5
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 21.0, médiane 20.0, min 12, max 39
+Couleur gagnante : rouge 57, bleu 43
+La couleur majoritaire au départ gagne : 86 / 90 (départs à égalité exclus : 10)
+
+Règle : seuil, mémoire 10
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 28.1, médiane 26.0, min 16, max 53
+Couleur gagnante : rouge 58, bleu 42
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+
+Règle : seuil, mémoire 15
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 41.3, médiane 38.0, min 20, max 106
+Couleur gagnante : rouge 58, bleu 42
+La couleur majoritaire au départ gagne : 82 / 90 (départs à égalité exclus : 10)
+
