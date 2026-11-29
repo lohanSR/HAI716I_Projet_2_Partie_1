@@ -1,0 +1,99 @@
+Étape : etape3_tetus, agents : 100, mémoire : 10, tours max : 1000, graines : 0 à 99
+Têtus : 2 %, 5 %, 10 %, 20 % des agents, gardent rouge pendant toute la partie
+
+Règle : majorite, têtus 2 % (2 agents)
+Parties unanimes : 74 / 100
+Tours pour l'unanimité : moyenne 20.1, médiane 18.0, min 9, max 55
+Couleur gagnante : rouge 74, bleu 0
+La couleur majoritaire au départ gagne : 61 / 69 (départs à égalité exclus : 5)
+
+Règle : majorite, têtus 5 % (5 agents)
+Parties unanimes : 94 / 100
+Tours pour l'unanimité : moyenne 17.9, médiane 17.0, min 9, max 34
+Couleur gagnante : rouge 94, bleu 0
+La couleur majoritaire au départ gagne : 72 / 90 (départs à égalité exclus : 4)
+
+Règle : majorite, têtus 10 % (10 agents)
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 14.3, médiane 13.0, min 9, max 27
+Couleur gagnante : rouge 100, bleu 0
+La couleur majoritaire au départ gagne : 85 / 97 (départs à égalité exclus : 3)
+
+Règle : majorite, têtus 20 % (20 agents)
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 10.3, médiane 9.0, min 7, max 16
+Couleur gagnante : rouge 100, bleu 0
+La couleur majoritaire au départ gagne : 99 / 99 (départs à égalité exclus : 1)
+
+Règle : recompense, têtus 2 % (2 agents)
+Parties unanimes : 74 / 100
+Tours pour l'unanimité : moyenne 20.1, médiane 18.0, min 9, max 55
+Couleur gagnante : rouge 74, bleu 0
+La couleur majoritaire au départ gagne : 61 / 69 (départs à égalité exclus : 5)
+
+Règle : recompense, têtus 5 % (5 agents)
+Parties unanimes : 94 / 100
+Tours pour l'unanimité : moyenne 17.9, médiane 17.0, min 9, max 34
+Couleur gagnante : rouge 94, bleu 0
+La couleur majoritaire au départ gagne : 72 / 90 (départs à égalité exclus : 4)
+
+Règle : recompense, têtus 10 % (10 agents)
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 14.3, médiane 13.0, min 9, max 27
+Couleur gagnante : rouge 100, bleu 0
+La couleur majoritaire au départ gagne : 85 / 97 (départs à égalité exclus : 3)
+
+Règle : recompense, têtus 20 % (20 agents)
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 10.3, médiane 9.0, min 7, max 16
+Couleur gagnante : rouge 100, bleu 0
+La couleur majoritaire au départ gagne : 99 / 99 (départs à égalité exclus : 1)
+
+Règle : recente, têtus 2 % (2 agents)
+Parties unanimes : 73 / 100
+Tours pour l'unanimité : moyenne 13.8, médiane 13, min 8, max 24
+Couleur gagnante : rouge 73, bleu 0
+La couleur majoritaire au départ gagne : 58 / 67 (départs à égalité exclus : 6)
+
+Règle : recente, têtus 5 % (5 agents)
+Parties unanimes : 93 / 100
+Tours pour l'unanimité : moyenne 12.2, médiane 12, min 7, max 33
+Couleur gagnante : rouge 93, bleu 0
+La couleur majoritaire au départ gagne : 72 / 89 (départs à égalité exclus : 4)
+
+Règle : recente, têtus 10 % (10 agents)
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 9.8, médiane 10.0, min 6, max 15
+Couleur gagnante : rouge 100, bleu 0
+La couleur majoritaire au départ gagne : 85 / 97 (départs à égalité exclus : 3)
+
+Règle : recente, têtus 20 % (20 agents)
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 7.4, médiane 7.0, min 5, max 11
+Couleur gagnante : rouge 100, bleu 0
+La couleur majoritaire au départ gagne : 99 / 99 (départs à égalité exclus : 1)
+
+Règle : seuil, têtus 2 % (2 agents)
+Parties unanimes : 71 / 100
+Tours pour l'unanimité : moyenne 26.0, médiane 23, min 15, max 54
+Couleur gagnante : rouge 71, bleu 0
+La couleur majoritaire au départ gagne : 59 / 66 (départs à égalité exclus : 5)
+
+Règle : seuil, têtus 5 % (5 agents)
+Parties unanimes : 87 / 100
+Tours pour l'unanimité : moyenne 24.0, médiane 22, min 13, max 55
+Couleur gagnante : rouge 87, bleu 0
+La couleur majoritaire au départ gagne : 72 / 85 (départs à égalité exclus : 2)
+
+Règle : seuil, têtus 10 % (10 agents)
+Parties unanimes : 99 / 100
+Tours pour l'unanimité : moyenne 19.6, médiane 19, min 10, max 36
+Couleur gagnante : rouge 99, bleu 0
+La couleur majoritaire au départ gagne : 85 / 96 (départs à égalité exclus : 3)
+
+Règle : seuil, têtus 20 % (20 agents)
+Parties unanimes : 100 / 100
+Tours pour l'unanimité : moyenne 14.9, médiane 14.0, min 10, max 23
+Couleur gagnante : rouge 100, bleu 0
+La couleur majoritaire au départ gagne : 99 / 99 (départs à égalité exclus : 1)
+

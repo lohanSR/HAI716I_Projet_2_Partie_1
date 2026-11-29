@@ -1,0 +1,27 @@
+Étape : etape3_voisinage, agents : 100, mémoire : 10, tours max : 1000, graines : 0 à 99
+Grille torique 10 × 10, 4 voisins (haut, bas, gauche, droite) ; un agent sans voisin libre ne joue pas le tour
+
+Règle : majorite
+Parties unanimes : 73 / 100
+Tours pour l'unanimité : moyenne 165.1, médiane 123, min 32, max 977
+Couleur gagnante : rouge 36, bleu 37
+La couleur majoritaire au départ gagne : 61 / 66 (départs à égalité exclus : 7)
+
+Règle : recompense
+Parties unanimes : 73 / 100
+Tours pour l'unanimité : moyenne 165.1, médiane 123, min 32, max 977
+Couleur gagnante : rouge 36, bleu 37
+La couleur majoritaire au départ gagne : 61 / 66 (départs à égalité exclus : 7)
+
+Règle : recente
+Parties unanimes : 85 / 100
+Tours pour l'unanimité : moyenne 131.6, médiane 65, min 19, max 720
+Couleur gagnante : rouge 42, bleu 43
+La couleur majoritaire au départ gagne : 67 / 76 (départs à égalité exclus : 9)
+
+Règle : seuil
+Parties unanimes : 75 / 100
+Tours pour l'unanimité : moyenne 189.0, médiane 172, min 61, max 801
+Couleur gagnante : rouge 40, bleu 35
+La couleur majoritaire au départ gagne : 62 / 69 (départs à égalité exclus : 6)
+

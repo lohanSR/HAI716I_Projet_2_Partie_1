@@ -56,4 +56,45 @@ assert recompense_preferee("rouge")("bleu", memoire) == "rouge"
 assert preferences(100, 0.6).count("bleu") == 60
 assert preferences(10, 0.0) == ["rouge"] * 10
 
+# Étape 3, têtus : ils ne changent jamais
+import random
+from src.etape3 import garder, nombre_tetus, jouer_parties_tetus, voisins_grille, apparier_voisins
+
+assert garder("bleu", [("bleu", "rouge")] * 10) == "bleu"
+assert nombre_tetus(100, 0.05) == 5
+# Que des têtus : tous rouges dès le départ, donc unanimes au tour 0
+assert jouer_parties_tetus(majorite_simple, 10, 10, 50, 1, 1.0, "rouge") == [(0, "rouge", "rouge")]
+
+# Des têtus de couleurs opposées : unanimité impossible.
+assert jouer_parties_tetus(majorite_simple, 10, 10, 50, 1, 1.0) == [(None, None, "bleu")]
+
+# Étape 3, voisinage : grille torique 3 × 3, l'agent 0 (ligne 0, colonne 0) a pour voisins 6 (haut), 3 (bas), 2 (gauche), 1 (droite)
+assert voisins_grille(9)[0] == [6, 3, 2, 1]
+voisins = voisins_grille(100)
+assert all(len(v) == 4 for v in voisins)
+assert all(a in voisins[b] for a in range(100) for b in voisins[a])
+
+# Chaque paire relie deux voisins, et aucun agent ne joue deux fois dans le même tour
+paires = apparier_voisins(voisins)(random.Random(0))
+agents = [agent for paire in paires for agent in paire]
+assert all(b in voisins[a] for a, b in paires)
+assert len(agents) == len(set(agents))
+
+# Aucun agent laissé seul n'a de voisin encore libre
+non_joueurs = set(range(100)) - set(agents)
+assert all(not non_joueurs.intersection(voisins[a]) for a in non_joueurs)
+
+# Un agent sans partenaire ne doit ni changer de couleur ni recevoir d'observation
+from src.jeu import jouer_partie
+
+def ne_doit_pas_jouer(couleur, memoire):
+    raise AssertionError("agent sans partenaire")
+
+assert jouer_partie(ne_doit_pas_jouer, 4, 10, 1, 0, apparier=lambda alea: [],
+                    depart=lambda couleurs: ["rouge", "bleu", "rouge", "bleu"]) == (None, None, None)
+
+# Sans têtus, on retrouve le jeu de base
+assert jouer_parties_tetus(majorite_simple, 10, 10, 50, 5, 0) == [
+    jouer_partie(majorite_simple, 10, 10, 50, graine) for graine in range(5)]
+
 print("OK")
