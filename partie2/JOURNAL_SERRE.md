@@ -100,3 +100,63 @@ Comme prévu, la majorité récente est la plus rapide (16 tours en moyenne) et 
 Je pensais que le seuil pourrait empêcher certaines parties de converger, mais les 100 parties atteignent l'unanimité. Les agents prennent simplement plus de temps à se mettre d'accord.
 
 **Bilan :** les quatre règles sont aussi fiables sur les parties testées. C'est surtout la vitesse de convergence qui change selon la règle utilisée.
+
+## Étape 3 : Modifications du jeu
+
+### 1. Agents têtus
+
+Une partie des agents garde sa couleur pendant toute la simulation. On teste 2, 5, 10 et 20 % de têtus pour voir l'effet de leur nombre. On teste aussi le cas où ils sont tous rouges, pour séparer l'effet du nombre de têtus de celui de leur couleur.
+
+**Hypothèses avant simulation :** avec des têtus de couleurs opposées, l'unanimité est impossible. Avec des têtus tous rouges, le rouge devrait finir par s'imposer plus souvent et plus vite quand leur nombre augmente, même si certaines parties peuvent rester bloquées.
+
+### 2. Voisinage
+
+Les 100 agents sont placés sur une grille de 10 × 10. Les bords se rejoignent pour que chacun ait quatre voisins. À chaque tour, on parcourt les agents dans un ordre aléatoire. Un agent encore libre choisit un voisin libre au hasard. S'il n'en reste aucun, il ne joue pas et garde sa couleur. La mémoire contient alors les 10 dernières rencontres, pas forcément les 10 derniers tours.
+
+**Hypothèses avant simulation :** le voisinage devrait ralentir la convergence, car les agents voient toujours les mêmes personnes. Des groupes rouges et bleus pourraient se former et empêcher certaines parties d'atteindre l'unanimité.
+
+### 3. Résultats
+
+**Commandes (depuis `partie2/`) :**
+
+```bash
+python3 main.py etape3_tetus | tee resultats/etape3_tetus.txt
+python3 main.py etape3_tetus --couleur-tetus rouge | tee resultats/etape3_tetus_rouge.txt
+python3 main.py etape3_voisinage | tee resultats/etape3_voisinage.txt
+```
+
+**Têtus de couleur aléatoire (parties unanimes sur 100) :**
+
+| Règle | 2 % | 5 % | 10 % | 20 % |
+|---|---:|---:|---:|---:|
+| Majorité / Récompense | 29 | 6 | 0 | 0 |
+| Récente | 34 | 6 | 0 | 0 |
+| Seuil | 30 | 6 | 0 | 0 |
+
+Comme prévu, plus il y a de têtus, plus il est difficile d'atteindre l'unanimité. Si deux têtus portent des couleurs différentes, aucun changement ne peut résoudre le désaccord. Le moteur compte directement ces parties comme non unanimes, sans attendre les 1000 tours.
+
+**Têtus tous rouges (parties unanimes sur 100 / tours moyens des parties réussies) :**
+
+| Règle | 2 % | 5 % | 10 % | 20 % |
+|---|---|---|---|---|
+| Majorité / Récompense | 74 / 20,1 | 94 / 17,9 | 100 / 14,3 | 100 / 10,3 |
+| Récente | 73 / 13,8 | 93 / 12,2 | 100 / 9,8 | 100 / 7,4 |
+| Seuil | 71 / 26,0 | 87 / 24,0 | 99 / 19,6 | 100 / 14,9 |
+
+Cette fois, augmenter le nombre de têtus aide les agents à se mettre d'accord. Avec 20 % de têtus rouges, les quatre règles convergent dans toutes les parties. Le rouge est la seule couleur gagnante possible. La majorité avec seuil reste la plus lente. Il faut noter que cette variante favorise aussi le rouge dès le départ.
+
+**Voisinage :**
+
+| Règle | Unanimité | Tours moyens (base → voisinage) | Rouge / Bleu |
+|---|---:|---|---|
+| Majorité / Récompense | 73/100 | 22,7 → 165,1 | 36 / 37 |
+| Récente | 85/100 | 16,0 → 131,6 | 42 / 43 |
+| Seuil | 75/100 | 28,1 → 189,0 | 40 / 35 |
+
+La convergence est beaucoup plus lente, et certaines parties n'atteignent pas l'unanimité en 1000 tours. Les agents reçoivent moins d'informations sur le reste de la population. Des groupes de couleurs différentes peuvent persister, ce qui pourrait expliquer ces résultats. La règle récente reste la plus rapide et la plus fiable dans cette expérience.
+
+Les moyennes ne concernent que les parties qui convergent. Les sorties complètes des trois simulations sont dans `resultats/`.
+
+### 4. Difficultés rencontrées
+
+- Avec des têtus de couleurs opposées, attendre la fin des 1000 tours ne change rien. On peut détecter ce cas dès le départ.
